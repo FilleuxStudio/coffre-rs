@@ -1,0 +1,17 @@
+[package]
+name = "coffre"
+description = "Coffre : un coffre-fort de mots de passe portable, dans un seul fichier"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+coffre-core = { path = "../core" }
+eframe = "0.29"
+egui_extras = "0.29"
+image = { version = "0.25", default-features = false, features = ["png"] }
+rfd = "0.15"
+zeroize = "1"
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"

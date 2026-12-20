@@ -1,0 +1,45 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            name: coffre-windows-x64
+          - os: ubuntu-22.04 # volontairement ancien : le binaire tourne sur la plupart des distributions
+            name: coffre-linux-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Dépendances Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev
+      - run: cargo build --release -p coffre --locked
+      - name: Empaqueter (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir dist && cp target/release/coffre.exe dist/Coffre.exe
+          cd dist && sha256sum Coffre.exe > ${{ matrix.name }}.sha256 && mv Coffre.exe ../${{ matrix.name }}.exe && mv ${{ matrix.name }}.sha256 ..
+      - name: Empaqueter (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p dist/coffre
+          cp target/release/coffre dist/coffre/
+          cp assets/icon.png dist/coffre/coffre.png
+          cp packaging/linux/install.sh dist/coffre/ && chmod +x dist/coffre/install.sh
+          tar -C dist -czf ${{ matrix.name }}.tar.gz coffre
+          sha256sum ${{ matrix.name }}.tar.gz > ${{ matrix.name }}.sha256
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            coffre-*.exe
+            coffre-*.tar.gz
+            coffre-*.sha256
