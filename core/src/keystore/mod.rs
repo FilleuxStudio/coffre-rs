@@ -99,7 +99,7 @@ pub fn detect() -> Box<dyn KeyStore> {
 
     #[cfg(windows)]
     {
-        return Box::new(dpapi::DpapiStore);
+        return Box::new(dpapi::DpapiStore)
     }
 
     #[cfg(not(windows))]

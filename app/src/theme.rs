@@ -80,13 +80,13 @@ pub fn apply(ctx: &egui::Context) {
     v.window_fill = PANEL;
     v.extreme_bg_color = BG_DEEP; // fond des champs de saisie
     v.faint_bg_color = Color32::from_rgb(0x11, 0x14, 0x18); // lignes alternées
-    v.window_stroke = Stroke::new(1.0, BORDER_HI);
+    v.window_stroke = Stroke::new(1.0_f32, BORDER_HI);
     v.window_rounding = Rounding::same(8.0);
     v.window_shadow = Shadow::NONE;
     v.popup_shadow = Shadow::NONE;
     v.hyperlink_color = ACCENT;
     v.selection.bg_fill = ACCENT.gamma_multiply(0.28);
-    v.selection.stroke = Stroke::new(1.0, ACCENT);
+    v.selection.stroke = Stroke::new(1.0_f32, ACCENT);
 
     let round = Rounding::same(5.0);
     let w = &mut v.widgets;
@@ -101,16 +101,16 @@ pub fn apply(ctx: &egui::Context) {
         s.expansion = 0.0;
     }
     w.noninteractive.bg_fill = PANEL;
-    w.noninteractive.bg_stroke = Stroke::new(1.0, BORDER);
+    w.noninteractive.bg_stroke = Stroke::new(1.0_f32, BORDER);
     w.inactive.bg_fill = PANEL_HI;
     w.inactive.weak_bg_fill = PANEL_HI;
-    w.inactive.bg_stroke = Stroke::new(1.0, BORDER);
+    w.inactive.bg_stroke = Stroke::new(1.0_f32, BORDER);
     w.hovered.bg_fill = Color32::from_rgb(0x24, 0x2a, 0x30);
     w.hovered.weak_bg_fill = Color32::from_rgb(0x24, 0x2a, 0x30);
-    w.hovered.bg_stroke = Stroke::new(1.0, BORDER_HI);
+    w.hovered.bg_stroke = Stroke::new(1.0_f32, BORDER_HI);
     w.active.bg_fill = Color32::from_rgb(0x2b, 0x32, 0x39);
     w.active.weak_bg_fill = Color32::from_rgb(0x2b, 0x32, 0x39);
-    w.active.bg_stroke = Stroke::new(1.0, ACCENT);
+    w.active.bg_stroke = Stroke::new(1.0_f32, ACCENT);
     ctx.set_visuals(v);
 
     ctx.style_mut(|s| {
